@@ -42,3 +42,49 @@ class LoginModel(BaseModel):
                 "password":"",
             }
         }
+
+class OrderModel(BaseModel):
+    id: Optional[int] = None
+    quantity: int
+    order_statuses: Optional[str] = "PENDING"
+    user_id: Optional[int] = None
+    product_id: int
+
+    class Config:
+        orm_mode = True
+        schema_extra = {
+            "example": {
+                "quantity":1,
+
+            }
+        }
+
+class OrderStatusModel(BaseModel):
+    order_status: Optional[str] = "PENDING"
+
+    class Config:
+        orm_mode = True
+        schema_extra = {
+            "example": {
+                "order_status":"PENDING",
+            }
+        }
+
+
+class ProductModel(BaseModel):
+    id: Optional[int] = None
+    name: str
+    price: int
+
+
+    class Config:
+        orm_mode = True
+        schema_extra = {
+            "example": {
+                "id":1,
+                "name":"Andijon oshi",
+                "price":50000,
+            }
+        }
+
+
